@@ -1,6 +1,6 @@
 # JobFit
 
-A small web API for saving and browsing developer job listings.
+A small web API that collects developer job listings in one place.
 I built it to refresh my C# and learn ASP.NET Core, coming from Express.
 
 ## Tech stack
@@ -12,10 +12,11 @@ I built it to refresh my C# and learn ASP.NET Core, coming from Express.
 ## Endpoints
 | Method | Route | Description |
 |---|---|---|
-| GET | `/jobs` | List all jobs |
+| GET | `/jobs?search=engineer` | List jobs, optionally filtered by title |
 | GET | `/jobs/{id}` | Get one job |
 | POST | `/jobs` | Add a job |
 | POST | `/jobs/import/{company}` | Import jobs from a Greenhouse job board |
+| DELETE | `/jobs/{id}` | Delete a job |
 
 Example: `POST /jobs/import/stripe` saves Stripe's open positions and skips the ones already stored.
 
@@ -40,5 +41,5 @@ Then open https://localhost:7293/swagger.
 - **Migrations in the repo:** anyone can create the same database with one command.
 
 ## Planned
-- Search and delete jobs
+- React frontend
 - Compare a CV with a job listing using AI
