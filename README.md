@@ -15,6 +15,9 @@ I built it to refresh my C# and learn ASP.NET Core, coming from Express.
 | GET | `/jobs` | List all jobs |
 | GET | `/jobs/{id}` | Get one job |
 | POST | `/jobs` | Add a job |
+| POST | `/jobs/import/{company}` | Import jobs from a Greenhouse job board |
+
+Example: `POST /jobs/import/stripe` saves Stripe's open positions and skips the ones already stored.
 
 Invalid input returns `400`, and a missing job returns `404`.
 
@@ -31,7 +34,11 @@ dotnet run --launch-profile https
 
 Then open https://localhost:7293/swagger.
 
+## Design decisions
+- **Separate request model:** clients cannot set the job ID, the database does.
+- **Import skips known URLs:** running it twice does not create duplicates.
+- **Migrations in the repo:** anyone can create the same database with one command.
+
 ## Planned
-- Import job listings from public APIs
 - Search and delete jobs
 - Compare a CV with a job listing using AI
