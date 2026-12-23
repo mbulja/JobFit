@@ -18,7 +18,7 @@ public class JobsController : ControllerBase
         _http = http;
     }
 
-    // GET /jobs?search=junior - returns all jobs, optionally filtered by title
+    
     [HttpGet]
     public async Task<ActionResult<List<Job>>> GetAll(string? search)
     {
@@ -35,7 +35,7 @@ public class JobsController : ControllerBase
         return Ok(matchingJobs);
     }
 
-    // GET /jobs/{id} - returns a single job
+    
     [HttpGet("{id}")]
     public async Task<ActionResult<Job>> GetById(int id)
     {
@@ -49,7 +49,7 @@ public class JobsController : ControllerBase
         return Ok(job);
     }
 
-    // POST /jobs - adds a job manually
+   
     [HttpPost]
     public async Task<ActionResult<Job>> Create(CreateJobRequest request)
     {
@@ -66,7 +66,7 @@ public class JobsController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = job.Id }, job);
     }
 
-    // DELETE /jobs/{id} - deletes a job
+    
     [HttpDelete("{id}")]
     public async Task<ActionResult> Delete(int id)
     {
@@ -83,7 +83,7 @@ public class JobsController : ControllerBase
         return NoContent();
     }
 
-    // POST /jobs/import/{company} - imports jobs from a Greenhouse job board
+   
     [HttpPost("import/{company}")]
     public async Task<ActionResult> Import(string company)
     {
