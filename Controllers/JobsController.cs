@@ -18,12 +18,21 @@ public class JobsController : ControllerBase
         _http = http;
     }
 
-    // GET /jobs - returns all jobs
+    // GET /jobs?search=junior - returns all jobs, optionally filtered by title
     [HttpGet]
-    public async Task<ActionResult<List<Job>>> GetAll()
+    public async Task<ActionResult<List<Job>>> GetAll(string? search)
     {
-        List<Job> jobs = await _db.Jobs.ToListAsync();
-        return Ok(jobs);
+        if (string.IsNullOrWhiteSpace(search))
+        {
+            List<Job> allJobs = await _db.Jobs.ToListAsync();
+            return Ok(allJobs);
+        }
+
+        List<Job> matchingJobs = await _db.Jobs
+            .Where(j => j.Title.Contains(search))
+            .ToListAsync();
+
+        return Ok(matchingJobs);
     }
 
     // GET /jobs/{id} - returns a single job
@@ -55,6 +64,23 @@ public class JobsController : ControllerBase
         await _db.SaveChangesAsync();
 
         return CreatedAtAction(nameof(GetById), new { id = job.Id }, job);
+    }
+
+    // DELETE /jobs/{id} - deletes a job
+    [HttpDelete("{id}")]
+    public async Task<ActionResult> Delete(int id)
+    {
+        Job? job = await _db.Jobs.FindAsync(id);
+
+        if (job is null)
+        {
+            return NotFound();
+        }
+
+        _db.Jobs.Remove(job);
+        await _db.SaveChangesAsync();
+
+        return NoContent();
     }
 
     // POST /jobs/import/{company} - imports jobs from a Greenhouse job board
