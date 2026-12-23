@@ -2,6 +2,7 @@
 using JobFit.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System;
 
 namespace JobFit.Controllers;
 
