@@ -18,24 +18,29 @@ public class JobsController : ControllerBase
         _http = http;
     }
 
-    
+
+    // GET /jobs?search=junior&status=Applied - returns jobs, both filters are optional
     [HttpGet]
-    public async Task<ActionResult<List<Job>>> GetAll(string? search)
+    public async Task<ActionResult<List<Job>>> GetAll(string? search, JobStatus? status)
     {
-        if (string.IsNullOrWhiteSpace(search))
+        IQueryable<Job> query = _db.Jobs;
+
+        if (!string.IsNullOrWhiteSpace(search))
         {
-            List<Job> allJobs = await _db.Jobs.ToListAsync();
-            return Ok(allJobs);
+            query = query.Where(j => j.Title.Contains(search));
         }
 
-        List<Job> matchingJobs = await _db.Jobs
-            .Where(j => j.Title.Contains(search))
-            .ToListAsync();
+        if (status is not null)
+        {
+            query = query.Where(j => j.Status == status);
+        }
 
-        return Ok(matchingJobs);
+        // The database is queried only here, with all filters applied
+        List<Job> jobs = await query.ToListAsync();
+        return Ok(jobs);
     }
 
-    
+
     [HttpGet("{id}")]
     public async Task<ActionResult<Job>> GetById(int id)
     {
@@ -65,8 +70,24 @@ public class JobsController : ControllerBase
 
         return CreatedAtAction(nameof(GetById), new { id = job.Id }, job);
     }
-
     
+    [HttpPatch("{id}/status")]
+    public async Task<ActionResult<Job>> UpdateStatus(int id, UpdateStatusRequest request)
+    {
+        Job? job = await _db.Jobs.FindAsync(id);
+
+        if (job is null)
+        {
+            return NotFound();
+        }
+
+        
+        job.Status = request.Status!.Value;
+        await _db.SaveChangesAsync();
+
+        return Ok(job);
+    }
+
     [HttpDelete("{id}")]
     public async Task<ActionResult> Delete(int id)
     {
