@@ -5,6 +5,8 @@ VisualStudioVersion = 17.10.35013.160
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JobFit", "JobFit.csproj", "{99B28BD4-8634-4FBB-8B89-0500E879AAA6}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JobFit.Tests", "JobFit.Tests\JobFit.Tests.csproj", "{3B186FF0-7FCB-4407-A21C-08290E9CBBDD}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{99B28BD4-8634-4FBB-8B89-0500E879AAA6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{99B28BD4-8634-4FBB-8B89-0500E879AAA6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{99B28BD4-8634-4FBB-8B89-0500E879AAA6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3B186FF0-7FCB-4407-A21C-08290E9CBBDD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3B186FF0-7FCB-4407-A21C-08290E9CBBDD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3B186FF0-7FCB-4407-A21C-08290E9CBBDD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3B186FF0-7FCB-4407-A21C-08290E9CBBDD}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
