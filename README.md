@@ -4,7 +4,7 @@ A job search organizer. It finds job listings, saves the interesting ones and tr
 
 I built it to refresh my C# and learn ASP.NET Core, coming from Express.
 
-![JobFit board](docs/board.png)
+
 
 ## Features
 - Search remote jobs online and save them to the board
