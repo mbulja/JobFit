@@ -9,7 +9,7 @@ namespace JobFit.Tests;
 
 public class JobsControllerTests
 {
-    // Every test gets its own empty in-memory database
+    
     private static AppDbContext CreateDatabase()
     {
         DbContextOptions<AppDbContext> options = new DbContextOptionsBuilder<AppDbContext>()

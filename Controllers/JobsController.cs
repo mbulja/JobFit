@@ -41,6 +41,19 @@ public class JobsController : ControllerBase
     }
 
 
+    // GET /jobs/stats - returns the number of jobs for each status
+    [HttpGet("stats")]
+    public async Task<ActionResult<List<StatusCount>>> GetStats()
+    {
+        List<StatusCount> stats = await _db.Jobs
+            .GroupBy(j => j.Status)
+            .OrderBy(g => g.Key)
+            .Select(g => new StatusCount { Status = g.Key, Count = g.Count() })
+            .ToListAsync();
+
+        return Ok(stats);
+    }
+
     [HttpGet("{id}")]
     public async Task<ActionResult<Job>> GetById(int id)
     {
