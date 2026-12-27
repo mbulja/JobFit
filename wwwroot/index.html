@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JobFit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>JobFit</h1>
+        <input id="search" type="search" placeholder="Filter my board" aria-label="Filter my board">
+
+        <form id="import-form">
+            <input id="import-company" placeholder="Company, e.g. stripe" aria-label="Company to import" required>
+            <button>Import jobs</button>
+        </form>
+    </header>
+
+    <form id="online-form">
+        <input id="online-query" placeholder="Find jobs online, e.g. junior developer" aria-label="Find jobs online" required>
+        <button>Search</button>
+    </form>
+
+    <section id="online-results" hidden>
+        <h2>Search results</h2>
+        <ul id="online-list"></ul>
+        <p>Remote jobs from <a href="https://himalayas.app" target="_blank" rel="noopener">Himalayas</a>, open to people in Croatia.</p>
+    </section>
+
+    <details>
+        <summary>Add a job manually</summary>
+        <form id="add-form">
+            <input id="add-title" placeholder="Title" aria-label="Title" required>
+            <input id="add-company" placeholder="Company" aria-label="Company" required>
+            <input id="add-url" type="url" placeholder="Link (optional)" aria-label="Link">
+            <button>Add job</button>
+        </form>
+    </details>
+
+    <p id="message" role="status"></p>
+
+    <main id="board"></main>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -19,7 +19,7 @@ public class JobsController : ControllerBase
     }
 
 
-    // GET /jobs?search=junior&status=Applied - returns jobs, both filters are optional
+    
     [HttpGet]
     public async Task<ActionResult<List<Job>>> GetAll(string? search, JobStatus? status)
     {
@@ -35,13 +35,13 @@ public class JobsController : ControllerBase
             query = query.Where(j => j.Status == status);
         }
 
-        // The database is queried only here, with all filters applied
+       
         List<Job> jobs = await query.ToListAsync();
         return Ok(jobs);
     }
 
 
-    // GET /jobs/stats - returns the number of jobs for each status
+    
     [HttpGet("stats")]
     public async Task<ActionResult<List<StatusCount>>> GetStats()
     {
@@ -52,6 +52,28 @@ public class JobsController : ControllerBase
             .ToListAsync();
 
         return Ok(stats);
+    }
+
+    [HttpGet("online")]
+    public async Task<ActionResult<List<HimalayasJob>>> SearchOnline(string q)
+    {
+        string address = $"https://himalayas.app/jobs/api/search?q={Uri.EscapeDataString(q)}&country=HR";
+        _http.DefaultRequestHeaders.UserAgent.ParseAdd("JobFit/1.0");
+        HttpResponseMessage response = await _http.GetAsync(address);
+
+        if (!response.IsSuccessStatusCode)
+        {
+            return StatusCode(502, "The job search service is not available.");
+        }
+
+        HimalayasResponse? data = await response.Content.ReadFromJsonAsync<HimalayasResponse>();
+
+        if (data is null)
+        {
+            return StatusCode(502, "The job search service returned no data.");
+        }
+
+        return Ok(data.Jobs);
     }
 
     [HttpGet("{id}")]
